@@ -1,0 +1,24 @@
+# Throwaway and generated
+.tmp/
+.cache/
+logs/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.python/
+
+# Secrets: keep these outside the project
+.env
+.secrets/
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*
+.credentials.json
+
+# Local Claude settings
+.claude/settings.local.json

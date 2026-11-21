@@ -40,7 +40,8 @@ the Arabic line of links, the English line of links. Arabic always comes first.
     (open source), platform its own colour (Windows `0078d4`), a tool its brand colour (Tauri `ffc131`, dark text).
   - **Arabic row**: Arabic label and value (الإصدار، الترخيص، المنصة، مبني على), drawn by
     `code\readme-images.mjs` as the repo's own SVGs in `docs\readme\`. Not shields.io: it breaks Arabic letters apart.
-    The row sits in its own `<div dir="rtl">` so the first badge is on the right.
+    GitHub ignores `dir="rtl"` on a badge row, so write the Arabic badges in REVERSE order in the source: the last one
+    written shows on the right, where Arabic starts (checked on github.com 2026-11-21).
   - **English row**: shields.io. Public repo: dynamic badges (they read the repo). Private repo: shields.io can't read
     it, so static badges (`img.shields.io/badge/<label>-<value>-<colour>`).
   - Numbers in fixed badges (both rows) are updated by the repo's version-stamp tool, never by hand.
@@ -54,11 +55,7 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 
 <h2>اسم المشروع · Project Name</h2>
 
-<div dir="rtl">
-
-<a href="https://github.com/OWNER/REPO/releases/latest"><img alt="الإصدار: 1.0.0" src="docs/readme/badge-ar-release.svg"></a> <a href="LICENSE"><img alt="الترخيص: خاص" src="docs/readme/badge-ar-license.svg"></a>
-
-</div>
+<a href="LICENSE"><img alt="الترخيص: خاص" src="docs/readme/badge-ar-license.svg"></a> <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="الإصدار: 1.0.0" src="docs/readme/badge-ar-release.svg"></a>
 
 <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/OWNER/REPO?label=release&color=2ea44f"></a> <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/OWNER/REPO?color=e36209"></a>
 

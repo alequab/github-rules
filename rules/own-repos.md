@@ -1,7 +1,6 @@
-# GitHub rules
+# Rules for my own repos
 
-The owner's rules for anything put on GitHub.
-Each rule has a short "how" so it can be followed without guessing.
+For repos I own. `shared.md` applies too. Examples of what I like are in `..\liked-examples\`.
 
 ## 1. README opening (before anything else)
 
@@ -94,18 +93,12 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 - Icons in headings or lists: plain Unicode emoji only where they add meaning (✔ ❌ ⚠), not decoration on every line.
 - Logos in badges come from shields.io's `logo=` (Simple Icons names), not uploaded images.
 
-## 6. Commits and pull requests
-
-- Never credit Claude: no `Co-Authored-By: Claude`, no "Generated with Claude Code", in commits, PRs or anything
-  pushed.
-- Rewriting commits already pushed needs the owner's own go-ahead.
-
-## 7. Releases
+## 6. Releases
 
 - Every release's title and notes are in both languages, Arabic first, English second.
 
-## 8. Scope
+## 7. Scope
 
 - Follow these rules for any README written or restructured for GitHub.
-- Don't change READMEs in other existing repos unless the owner asks.
-- New repos are private unless the owner says otherwise.
+- Don't change READMEs in my other existing repos unless I ask.
+- New repos are private unless I say otherwise.

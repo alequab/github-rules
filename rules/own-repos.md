@@ -31,15 +31,20 @@ The README starts with these two lines, before the title, logo or anything else:
 
 ## 2. Title, badges and nav links (under the opening)
 
-Centered, in this order: the project name (as `<h2>`, Arabic · English), a row of badges, then one line of links to
-the README's main sections.
+Centered, in this order: the project name (as `<h2>`, Arabic · English), the Arabic badges, the English badges,
+the Arabic line of links, the English line of links. Arabic always comes first.
 
-- **Badges**: small and flat, from shields.io, purple value (`6f42c1`). Usual set: release, license, CI status,
-  main language/tool version. Only badges that are true: no CI badge when CI doesn't run on GitHub.
-  - Public repo: dynamic badges (they read the repo and stay current).
-  - Private repo: shields.io can't read it, so use static badges (`img.shields.io/badge/<label>-<value>-6f42c1`),
-    and the repo's version-stamp tool must update the release badge's number.
-  - All badges on ONE line in the source: a line break between them makes GitHub stack them.
+- **Badges**: small and flat. Usual set: release, license, platform, main language/tool. Only badges that are true:
+  no CI badge when CI doesn't run on GitHub.
+  - **Colour by meaning**, the same in both rows: release green `2ea44f`, license orange `e36209` (closed) or blue
+    (open source), platform its own colour (Windows `0078d4`), a tool its brand colour (Tauri `ffc131`, dark text).
+  - **Arabic row**: Arabic label and value (الإصدار، الترخيص، المنصة، مبني على), drawn by
+    `code\readme-images.mjs` as the repo's own SVGs in `docs\readme\`. Not shields.io: it breaks Arabic letters apart.
+    The row sits in its own `<div dir="rtl">` so the first badge is on the right.
+  - **English row**: shields.io. Public repo: dynamic badges (they read the repo). Private repo: shields.io can't read
+    it, so static badges (`img.shields.io/badge/<label>-<value>-<colour>`).
+  - Numbers in fixed badges (both rows) are updated by the repo's version-stamp tool, never by hand.
+  - Each row on ONE line in the source: a line break between badges makes GitHub stack them.
 - **Nav links**: one line, sections separated by ` · `, each linking to a heading in the README
   (for example Quick start · Screenshots · How it works · Install · Configuration · Security).
   Give the Arabic section its own line of Arabic links.
@@ -49,9 +54,13 @@ the README's main sections.
 
 <h2>اسم المشروع · Project Name</h2>
 
-<a href="https://github.com/OWNER/REPO/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/OWNER/REPO?label=release&color=6f42c1"></a>
-<a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/OWNER/REPO?color=6f42c1"></a>
-<a href="https://github.com/OWNER/REPO/actions"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?label=ci&logo=github"></a>
+<div dir="rtl">
+
+<a href="https://github.com/OWNER/REPO/releases/latest"><img alt="الإصدار: 1.0.0" src="docs/readme/badge-ar-release.svg"></a> <a href="LICENSE"><img alt="الترخيص: خاص" src="docs/readme/badge-ar-license.svg"></a>
+
+</div>
+
+<a href="https://github.com/OWNER/REPO/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/OWNER/REPO?label=release&color=2ea44f"></a> <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/OWNER/REPO?color=e36209"></a>
 
 [البدء السريع](#البدء-السريع) · [لقطات الشاشة](#لقطات-الشاشة) · [التثبيت](#التثبيت)
 
@@ -89,20 +98,26 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 
 - One alert per point, kept short (1–3 lines). Not more than about one alert per section, or they lose their effect.
 - Alerts can't be nested and must not go inside other blocks (lists, tables, `<details>`).
-- Alerts don't work inside an HTML block: inside `<div dir="rtl">` GitHub shows `[!NOTE]` as plain text. In the
-  Arabic section, close the div before the alert and open it again after:
+- **English section**: GitHub's own alerts (above).
+- **Arabic section**: Arabic alerts, as pictures, because GitHub always writes a native alert's title in English and
+  draws nothing inside `<div dir="rtl">`. `code\readme-images.mjs` draws them like GitHub's: Arabic title
+  (ملاحظة، نصيحة، مهم، تحذير، تنبيه), the same icon and colours, the bar on the RIGHT, dark and light versions.
+  The texts live in a JSON spec in the repo's tooling; the full text goes in the alt text. Remake after changing a text:
 
-  ```markdown
-  </div>
-
-  > [!WARNING]
-  > النص بالعربية
-
-  <div dir="rtl">
+  ```powershell
+  node code/readme-images.mjs <spec.json> <repo>\docs\readme
   ```
-- The title word (Note, Caution…) is always drawn in English by GitHub.
-- Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`)
-  and count `markdown-alert` boxes; any `[!NOTE]`-style text left means an alert didn't render.
+
+  ```html
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/alert-NAME-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/readme/alert-NAME-light.svg">
+    <img src="docs/readme/alert-NAME-dark.svg" alt="تنبيه: النص كاملًا">
+  </picture>
+  ```
+- Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`),
+  count the `markdown-alert` boxes (any `[!NOTE]`-style text left did not render) and look at the page with the
+  pictures (serve the repo folder on localhost; port 8765 is taken on this PC).
 
 ## 5. Icons
 

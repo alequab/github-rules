@@ -34,8 +34,12 @@ The README starts with these two lines, before the title, logo or anything else:
 Centered, in this order: the project name (as `<h2>`, Arabic · English), a row of badges, then one line of links to
 the README's main sections.
 
-- **Badges**: small and flat, from shields.io. Usual set: release, license, CI status, main language/tool version.
-  Use only badges that are true and stay up to date by themselves (linked to the repo), never hand-typed numbers.
+- **Badges**: small and flat, from shields.io, purple value (`6f42c1`). Usual set: release, license, CI status,
+  main language/tool version. Only badges that are true: no CI badge when CI doesn't run on GitHub.
+  - Public repo: dynamic badges (they read the repo and stay current).
+  - Private repo: shields.io can't read it, so use static badges (`img.shields.io/badge/<label>-<value>-6f42c1`),
+    and the repo's version-stamp tool must update the release badge's number.
+  - All badges on ONE line in the source: a line break between them makes GitHub stack them.
 - **Nav links**: one line, sections separated by ` · `, each linking to a heading in the README
   (for example Quick start · Screenshots · How it works · Install · Configuration · Security).
   Give the Arabic section its own line of Arabic links.
@@ -85,8 +89,20 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 
 - One alert per point, kept short (1–3 lines). Not more than about one alert per section, or they lose their effect.
 - Alerts can't be nested and must not go inside other blocks (lists, tables, `<details>`).
-- Arabic alerts go inside the Arabic `dir="rtl"` section, with the text in Arabic. The title word (Note, Caution…)
-  is always drawn in English by GitHub.
+- Alerts don't work inside an HTML block: inside `<div dir="rtl">` GitHub shows `[!NOTE]` as plain text. In the
+  Arabic section, close the div before the alert and open it again after:
+
+  ```markdown
+  </div>
+
+  > [!WARNING]
+  > النص بالعربية
+
+  <div dir="rtl">
+  ```
+- The title word (Note, Caution…) is always drawn in English by GitHub.
+- Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`)
+  and count `markdown-alert` boxes; any `[!NOTE]`-style text left means an alert didn't render.
 
 ## 5. Icons
 

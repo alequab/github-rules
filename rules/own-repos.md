@@ -91,6 +91,8 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
   - Keep `<div dir="rtl">` around the Arabic section anyway: tables need it (first column on the right), and release
     notes need it (they get no auto direction).
   - Close the div around code blocks: inside it they are pushed to the right.
+  - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a
+    space: `&rlm; $V = I \times R$ هي معادلة الجهد.` Without the space (`&rlm;$V`) the math is not drawn.
 - **Things that work as is**: Arabic heading links (also with vowel marks or English words), `<details>`, task lists,
   emoji, footnotes, numbered lists, vowel marks, kashida (ـ), Mermaid labels (use `flowchart RL`).
 - **Don't use**: `>` quotes in the Arabic section (the bar stays on the left; use our Arabic alert pictures),

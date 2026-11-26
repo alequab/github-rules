@@ -69,8 +69,52 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 ## 3. Language order
 
 - Arabic section first (inside `<div dir="rtl">`), English section second.
-- Repo About text: both languages, Arabic first. The Arabic part has no Latin words and no full stops, because GitHub
-  shows it left-to-right and they scramble its order.
+- Repo About text: both languages, Arabic first, joined by ` · `. Wrap the Arabic part in the invisible marks RLI
+  (U+2067) and PDI (U+2069): then Latin words, brackets and full stops inside it stay in place, on the repo page and in
+  the repo lists. Without them, keep the Arabic part free of Latin words and full stops. A new line is refused by the
+  API, U+2028 shows nothing, and flag emoji show as letters on Windows.
+
+  Write the text to a UTF-8 file from a Python or Node script (PowerShell 5.1 mangles the marks), then send the file:
+
+  ```powershell
+  gh api -X PATCH repos/OWNER/REPO -F description=@d.txt
+  ```
+
+## 3a. Arabic text in Markdown (README, docs, release notes)
+
+Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
+
+- **Direction**: in files, issues and comments GitHub gives every paragraph, heading and list item its own direction
+  from its first letter. So Arabic lines sit on the right by themselves, and `<div dir="rtl">` does not change them.
+  - A line that starts with a Latin word or number goes left-to-right and its full stop jumps. Start it with `&rlm;`:
+    `&rlm;Windows 11 هو النظام المدعوم.`
+  - Keep `<div dir="rtl">` around the Arabic section anyway: tables need it (first column on the right), and release
+    notes need it (they get no auto direction).
+  - Close the div around code blocks: inside it they are pushed to the right.
+- **Things that work as is**: Arabic heading links (also with vowel marks or English words), `<details>`, task lists,
+  emoji, footnotes, numbered lists, vowel marks, kashida (ـ), Mermaid labels (use `flowchart RL`).
+- **Don't use**: `>` quotes in the Arabic section (the bar stays on the left; use our Arabic alert pictures),
+  `<bdi>` / `<bdo>` / `<font>` / `<span style>` / `<u>` (GitHub strips them), Arabic in `.txt` files (shown left to
+  right as code; use `.md`).
+- **Styles**: bold (`**`), strikethrough (`~~`), `<ins>` underline, `<mark>` highlight, `<sub>` / `<sup>` / `<small>`
+  all work. Avoid italic: Arabic has none, the browser just slants it. Code font shows Arabic thin and spaced: keep
+  Arabic out of code.
+- **Sizes**: `#` and `##` (and HTML `<h1>` / `<h2>`) get a line under them; `<h3>` is the biggest without one;
+  `<h5>` / `<h6>` are small and grey.
+- **Colour**: only through math: `$\color{green}\text{نص}$`. It uses the math font and is small, so only for a word or
+  two. `\colorbox` and `\fcolorbox` are refused.
+- **Fonts**: GitHub uses the reader's system font; no way to pick one in text. A real Arabic font (Aldhabi, Sakkal
+  Majalla, Arabic Typesetting...) only as a picture, dark and light versions, text in the alt text, like the opening.
+- **Other pages** (`docs\*.md`) render the same as the README: same rules.
+
+## 3b. Names: repo, branches, tags, topics, files
+
+- Repo names: English only. Arabic letters are turned into `-` (tested: `مختبر-عربي-lab` became `----lab`).
+- Topics: English only. GitHub refuses Arabic topics.
+- Branches and tags: English. Arabic names work but show in small code font, become `%D8%...` in links and are hard to
+  type in a terminal.
+- File and folder names: English. Arabic names work but the link is `%D8%...` and `.md` sits on the wrong side.
+- Labels and milestones: Arabic is fine. Wrap the name in RLI…PDI if it mixes in Latin words: `⁧تحسين (UI)⁩`.
 
 ## 4. Alerts (Note, Tip, Important, Warning, Caution)
 
@@ -124,6 +168,32 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 ## 6. Releases
 
 - Every release's title and notes are in both languages, Arabic first, English second.
+- Title: `الإصدار 1.2.0، وصف قصير · Release 1.2.0, short description`. Wrap the Arabic part in RLI…PDI when it has
+  a Latin word in it.
+- Notes: the Arabic part inside `<div dir="rtl">` (release notes get no auto direction: without the div the Arabic
+  list sits on the left with its full stops on the wrong side), then `---`, then the English part.
+
+  ```markdown
+  <div dir="rtl">
+
+  ## ما الجديد
+
+  - &rlm;Windows 11 هو النظام المدعوم.
+
+  </div>
+
+  ---
+
+  ## What's new
+
+  - Windows 11 is the supported system.
+  ```
+
+## 6a. Packages and social preview
+
+- Not tested yet: publishing a test package needs the `write:packages` token scope, and the social preview image can
+  only be uploaded in the repo's Settings page. Same plan when we do: a package's page shows its own README and
+  description, so the README and About rules apply.
 
 ## 7. Scope
 

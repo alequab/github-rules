@@ -111,6 +111,10 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     symbol jumps to the other side of the code. Put `&lrm;` before and after the code. Code that mixes Arabic and
     Latin (`$\text{نص}$`): put `&#x2066;` before it and `&#x2069;` after it instead. Attribute text like
     `align="left"` goes in code the same way, never plain.
+  - Commit messages are plain left-to-right text (no Markdown, no auto direction, RLM does nothing). An Arabic line
+    with a Latin word, number or full stop: wrap the line in RLI…PDI; in a bilingual title only the Arabic part.
+    `arabic-readme-lab\code\arabic_text.py commit msg.txt --out c.txt`, then `git commit -F c.txt` (T37).
+    CSV files show as left-to-right tables and notebook cells ignore `dir="rtl"`: Arabic notes go in `.md` (T39).
   - Justified paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`. The browser
     widens spaces, no kashida. Phone app not verified (arabic-readme-lab T36).
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a

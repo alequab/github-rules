@@ -8,21 +8,21 @@ The README starts with these two lines, before the title, logo or anything else:
 
 بسم الله الرحمن الرحيم
 
-والصلاة والسلام على نبينا محمد
+والصلاة والسلام على رسول الله
 
-- Shown as **text, not a picture** (owner's choice, 2026-11-27: no images for this), the largest text in the
-  README, with no lines under them: each line a centered `<h3 dir="rtl">` (the phone app gives no direction to centered lines without it). GitHub draws lines under `#`, `##`, `<h1>` and `<h2>`,
-  and can't change fonts, so `<h3>` (20 px, no line) is the biggest clean size. No `<h1>` in the README.
-- Why not a picture: the GitHub phone app does not load `<picture>` or the `#gh-dark-mode-only` trick (arabic-readme-lab
-  T32), so the old gold Aldhabi pictures (`alequab/Fahis`) show only their alt text there.
-- Leave out the ﷺ character (it renders tiny on GitHub).
+- Shown **in Kufic, as one picture** (owner's choice, 2026-11-27): a plain centered `<img>` of
+  `docs/readme/opening-kufic.svg`, made by `typing_svg.py --still` from the Arabic guide repo
+  (`--font "Reem Kufi" --size 40 --color "#C9A24D" --width 560 --height 66`). GitHub can't choose a font for text,
+  so a picture is the only way to show Kufic. The font is built into the picture, so every reader sees it.
+- A plain `<img>`, never `<picture>` or the `#gh-dark-mode-only` trick: the GitHub phone app loads neither
+  (arabic-readme-lab T32). Gold `#C9A24D` reads on dark and light pages, so one picture is enough.
+- Both lines in the `alt` text, for screen readers and when the picture doesn't load.
+- Leave out the ﷺ character (it renders tiny on GitHub). No `<h1>` in the README.
 
 ```html
 <div align="center">
 
-<h3 dir="rtl">بسم الله الرحمن الرحيم</h3>
-
-<h3 dir="rtl">والصلاة والسلام على نبينا محمد</h3>
+<img src="docs/readme/opening-kufic.svg" width="560" alt="بسم الله الرحمن الرحيم، والصلاة والسلام على رسول الله">
 
 <h4 dir="rtl">اسم المشروع · Project Name</h4>
 

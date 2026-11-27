@@ -31,7 +31,8 @@ The README starts with these two lines, before the title, logo or anything else:
 
 ## 2. Title, badges and nav links (under the opening)
 
-Centered, in this order: the project name (as `<h4 dir="rtl">`, Arabic · English, smaller than the opening),
+Centered, in this order: the project name (as `<h4 dir="rtl">`, Arabic · English, smaller than the opening; when the
+Arabic part ends with a Latin word, put `&rlm;` after it: `العربية على GitHub&rlm; · Arabic on GitHub`),
 the Arabic badges, the English badges, the Arabic line of links, the English line of links. Arabic always comes first.
 
 - **Badges**: small and flat. Usual set: release, license, platform, main language/tool. Only badges that are true:
@@ -106,6 +107,12 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     app (no dir="auto") every block inside it does.
     One with a language (```powershell) takes its direction from its first letter, div or not: start it with a
     Latin line (an English comment) when its first letter would be Arabic.
+  - Inline code in Arabic text whose first or last character is a symbol (`&rlm;`, `<div dir="rtl">`, `[^1]`): that
+    symbol jumps to the other side of the code. Put `&lrm;` before and after the code. Code that mixes Arabic and
+    Latin (`$\text{نص}$`): put `&#x2066;` before it and `&#x2069;` after it instead. Attribute text like
+    `align="left"` goes in code the same way, never plain.
+  - Justified paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`. The browser
+    widens spaces, no kashida. Phone app not verified (arabic-readme-lab T36).
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a
     space: `&rlm; $V = I \times R$ هي معادلة الجهد.` Without the space (`&rlm;$V`) the math is not drawn.
 - **Things that work as is** (website): Arabic heading links (also with vowel marks or English words), `<details>`, task lists,

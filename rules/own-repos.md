@@ -100,7 +100,7 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
   - Close the div around code blocks: inside it they are pushed to the right.
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a
     space: `&rlm; $V = I \times R$ هي معادلة الجهد.` Without the space (`&rlm;$V`) the math is not drawn.
-- **Things that work as is**: Arabic heading links (also with vowel marks or English words), `<details>`, task lists,
+- **Things that work as is** (website): Arabic heading links (also with vowel marks or English words), `<details>`, task lists,
   emoji, numbered lists, vowel marks, kashida (ـ), Mermaid labels (use `flowchart RL`).
 - **Footnotes**: not GitHub's `[^1]` in Arabic: its list is drawn left-to-right at the very bottom of the page. Make
   them by hand inside the RTL div:
@@ -125,6 +125,15 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
 - **Fonts**: GitHub uses the reader's system font; no way to pick one in text. A real Arabic font (Aldhabi, Sakkal
   Majalla, Arabic Typesetting...) only as a picture, dark and light versions, text in the alt text, like the opening.
 - **Other pages** (`docs\*.md`) render the same as the README: same rules.
+- **GitHub mobile app** (Android, checked 2026-11-27 on the private test repo) draws less than the website:
+  - Math is not drawn: `$\color{...}\text{...}$` shows as raw LaTeX. So no math colour or math in Arabic text that
+    must read well on a phone.
+  - Mermaid is not drawn: the code shows. For a diagram that matters, add a picture of it too.
+  - Task-list checkboxes sit on top of the Arabic words in RTL. No task lists in the Arabic section.
+  - Pictures in the private repo did not load (broken icon plus the alt text), so the alt text must always carry the
+    full text, as the rules already say. Whether pictures load for a public repo in the app: not verified yet.
+  - What reads right in the app: Arabic paragraphs, lists, `&rlm;`, `<kbd>`, kashida, the About text and the release
+    title (the app sets it right to left from its first letter: Arabic on the right, English on the left).
 
 ## 3b. Names: repo, branches, tags, topics, files
 

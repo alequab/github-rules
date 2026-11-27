@@ -132,9 +132,21 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
 - Topics: English only. GitHub refuses Arabic topics.
 - Branches: English. Arabic names work but show in small code font, become `%D8%...` in links and are hard to type in
   a terminal.
-- Tags: `vX.Y.Z`, and the Arabic goes in the release title. Arabic tags work on GitHub's pages (tested
-  `إصدار-٠.٤.٠` with a release), but the source zip loses the name (`alequab-arabic-readme-lab--0-g22e1b4b….zip`),
-  links become `%D8%...`, and update checkers and version sorting can't read Arabic-Indic digits.
+- Tags: Arabic tags work. Git, a fresh clone, checkout, releases and the latest-release API all handle them. They
+  only cost something in file names and version tools. Tested 2026-11-27 (each with a release):
+
+  | Tag | Shows on the Tags page | "Source code (zip)" file | Version tools (semver) |
+  |---|---|---|---|
+  | `v0.3.0` | fine | `arabic-readme-lab-0.3.0.zip` | read it |
+  | `إصدار-0.5.0` | right to left: Arabic on the right, number on the left | `arabic-readme-lab--0.5.0.zip` | can't; a loose `\d+\.\d+\.\d+` search finds 0.5.0 |
+  | `v0.6.0-إصدار` | number left, Arabic right | `arabic-readme-lab-0.6.0-.zip` | can't (non-ASCII pre-release part) |
+  | `0.7.0-الإصدار` | number left, Arabic right, but typed number-first | `arabic-readme-lab-0.7.0-.zip` | can't |
+  | `إصدار-٠.٤.٠` | fine | `arabic-readme-lab--.-.-.zip` (version lost) | can't |
+
+  - Best Arabic tag: Arabic word + Western digits, `إصدار-1.2.0`. Never Arabic-Indic digits in a tag.
+  - Not for repos whose tools read the tag as a version (an updater, a version-stamp script, `semver` sorting): keep
+    `vX.Y.Z` there and put the Arabic in the release title. Check the repo's tools before switching.
+  - Typing an Arabic tag in a terminal is awkward: create it from a script or copy it from the Tags page.
 - File and folder names: English. Arabic names work but the link is `%D8%...` and `.md` sits on the wrong side.
 - Labels and milestones: Arabic is fine. Wrap the name in RLI…PDI if it mixes in Latin words: `⁧تحسين (UI)⁩`.
 

@@ -15,6 +15,10 @@ The README starts with these two lines, before the title, logo or anything else:
   light versions, the two lines in the alt text, and no `<h1>` in the README.
 - Approved look: Aldhabi font, gold colouring. Examples: `alequab/Fahis`, `docs/opening-dark.png` and
   `docs/opening-light.png`.
+- Phone app (checked 2026-11-27, arabic-readme-lab T32): `<picture>` does not load there, and neither does the
+  `#gh-dark-mode-only` trick; only a plain `<img>` does, and its alt text shows instead. Gold reads on dark and light,
+  so ONE gold picture in a plain `<img>` would show everywhere. Not switched yet: the global CLAUDE.md asks for dark
+  and light versions, so this waits for the owner's OK.
 - Leave out the ﷺ character (it renders tiny on GitHub).
 
 ```html
@@ -72,13 +76,14 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 - Repo About text: both languages, Arabic first. GitHub's About box is always left-to-right and left-aligned; we can
   fix the word order but not the side. Build it as one right-to-left piece (changed 2026-11-27 after the phone app
   showed the Arabic and English mixed on one line):
-  `RLI` + Arabic + ` · ` + English (first three words joined by no-break spaces) + `LRM` + `PDI`
-  (RLI U+2067, PDI U+2069, LRM U+200E, no-break space U+00A0). `arabic-readme-lab\code\arabic_text.py about`
+  `RLI` + Arabic + `RLM` + ` · ` + English (first ~30 characters joined by no-break spaces) + `LRM` + `PDI`
+  (RLI U+2067, PDI U+2069, RLM U+200F, LRM U+200E, no-break space U+00A0). RLM keeps the `·` and a Latin word
+  ending the Arabic (`على GitHub`) with the Arabic. `arabic-readme-lab\code\arabic_text.py about`
   builds it.
   - The Arabic is read first and keeps its Latin words, brackets and full stops in place. Without any marks, keep
     the Arabic part free of Latin words and full stops.
   - The joined English words can't squeeze in beside the Arabic, so the Arabic gets its own line and the English
-    starts the next one (measured at 272–360 px). LRM keeps the English full stop at its end. In one-line lists the
+    starts the next one (measured at 272–420 px, 16–18 px text). LRM keeps the English full stop at its end. In one-line lists the
     Arabic sits to the right of the English.
   - Keep the Arabic short enough for ONE line (about 35 letters); a second Arabic line would start on the left.
   - Tested and refused: a new line (API error), U+2028 (shows nothing), flag emoji (show as letters on Windows).
@@ -193,6 +198,8 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 - One alert per point, kept short (1–3 lines). Not more than about one alert per section, or they lose their effect.
 - Alerts can't be nested and must not go inside other blocks (lists, tables, `<details>`).
 - **English section**: GitHub's own alerts (above).
+- **Phone app**: Arabic text inside a native alert shows left to right there; write it as
+  `> <p dir="rtl">...</p>` (arabic-readme-lab T35). Alert pictures in `<picture>` don't load in the app (see section 1).
 - **Arabic section**: Arabic alerts, as pictures, because GitHub always writes a native alert's title in English and
   draws nothing inside `<div dir="rtl">`. `code\readme-images.mjs` draws them like GitHub's: Arabic title
   (ملاحظة، نصيحة، مهم، تحذير، تنبيه), the same icon and colours, the bar on the RIGHT, dark and light versions.

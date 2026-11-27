@@ -69,10 +69,17 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 ## 3. Language order
 
 - Arabic section first (inside `<div dir="rtl">`), English section second.
-- Repo About text: both languages, Arabic first, joined by ` · `. Wrap the Arabic part in the invisible marks RLI
-  (U+2067) and PDI (U+2069): then Latin words, brackets and full stops inside it stay in place, on the repo page and in
-  the repo lists. Without them, keep the Arabic part free of Latin words and full stops. A new line is refused by the
-  API, U+2028 shows nothing, and flag emoji show as letters on Windows.
+- Repo About text: both languages, Arabic first. GitHub's About box is always left-to-right and left-aligned; we can
+  fix the word order but not the side. Build it like this:
+  `RLI` + Arabic + `PDI` + space + `LRM` + `·` + no-break space + English
+  (RLI U+2067, PDI U+2069, LRM U+200E, no-break space U+00A0).
+  - RLI…PDI keep Latin words, brackets and full stops inside the Arabic in place. Without them, keep the Arabic part
+    free of Latin words and full stops.
+  - LRM and the no-break space keep `·` with the English, so the English starts the next line with `· ` instead of the
+    `·` hanging on the right of the Arabic.
+  - Keep the Arabic short enough for ONE line of the About box (about 35 letters): then it fills the line and reads
+    right to left; a second Arabic line would start on the left.
+  - Tested and refused: a new line (API error), U+2028 (shows nothing), flag emoji (show as letters on Windows).
 
   Write the text to a UTF-8 file from a Python or Node script (PowerShell 5.1 mangles the marks), then send the file:
 
@@ -94,7 +101,17 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a
     space: `&rlm; $V = I \times R$ هي معادلة الجهد.` Without the space (`&rlm;$V`) the math is not drawn.
 - **Things that work as is**: Arabic heading links (also with vowel marks or English words), `<details>`, task lists,
-  emoji, footnotes, numbered lists, vowel marks, kashida (ـ), Mermaid labels (use `flowchart RL`).
+  emoji, numbered lists, vowel marks, kashida (ـ), Mermaid labels (use `flowchart RL`).
+- **Footnotes**: not GitHub's `[^1]` in Arabic: its list is drawn left-to-right at the very bottom of the page. Make
+  them by hand inside the RTL div:
+
+  ```markdown
+  جملة لها حاشية.<sup>[١](#حاشية-١)</sup>
+
+  **الحواشي**
+
+  <a name="حاشية-١"></a>١. نص الحاشية. [↩](#اسم-القسم)
+  ```
 - **Don't use**: `>` quotes in the Arabic section (the bar stays on the left; use our Arabic alert pictures),
   `<bdi>` / `<bdo>` / `<font>` / `<span style>` / `<u>` (GitHub strips them), Arabic in `.txt` files (shown left to
   right as code; use `.md`).
@@ -113,8 +130,11 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
 
 - Repo names: English only. Arabic letters are turned into `-` (tested: `مختبر-عربي-lab` became `----lab`).
 - Topics: English only. GitHub refuses Arabic topics.
-- Branches and tags: English. Arabic names work but show in small code font, become `%D8%...` in links and are hard to
-  type in a terminal.
+- Branches: English. Arabic names work but show in small code font, become `%D8%...` in links and are hard to type in
+  a terminal.
+- Tags: `vX.Y.Z`, and the Arabic goes in the release title. Arabic tags work on GitHub's pages (tested
+  `إصدار-٠.٤.٠` with a release), but the source zip loses the name (`alequab-arabic-readme-lab--0-g22e1b4b….zip`),
+  links become `%D8%...`, and update checkers and version sorting can't read Arabic-Indic digits.
 - File and folder names: English. Arabic names work but the link is `%D8%...` and `.md` sits on the wrong side.
 - Labels and milestones: Arabic is fine. Wrap the name in RLI…PDI if it mixes in Latin words: `⁧تحسين (UI)⁩`.
 

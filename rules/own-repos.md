@@ -99,6 +99,8 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     `&rlm;Windows 11 هو النظام المدعوم.`
   - Keep `<div dir="rtl">` around the Arabic section anyway: tables need it (first column on the right), and release
     notes need it (they get no auto direction).
+  - Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left
+    (T34).
   - Close the div around code blocks: one without a language (``` or ```text) turns right to left inside it.
     One with a language (```powershell) takes its direction from its first letter, div or not: start it with a
     Latin line (an English comment) when its first letter would be Arabic.

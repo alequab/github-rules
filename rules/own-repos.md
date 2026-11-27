@@ -117,6 +117,10 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     CSV files show as left-to-right tables and notebook cells ignore `dir="rtl"`: Arabic notes go in `.md` (T39).
   - Discussion titles, category names, poll questions and options, Gist descriptions: left-to-right fields, wrap the
     Arabic part in RLI…PDI when it has a Latin word, number or bracket (T41, T42).
+  - Numbers in groups inside Arabic text (`050 123 4567`, `10:30 - 11:00`) reverse their groups: `&#x2066;` before,
+    `&#x2069;` after (T44). `<small>` is removed; `<sub>`/`<sup>` shrink Arabic to 12px, footnote marks only.
+  - Writing: Arabic punctuation (، ؛ ؟), Modern Standard Arabic, headings/nav/buttons as verbal nouns (التثبيت, not
+    ثبّت), one digit system per page, product names in Latin letters.
   - Search matches letters exactly: a word with tatweel or vowel marks is not found by its plain spelling. Keep both
     out of titles and searchable words (T40).
   - Justified paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`. The browser

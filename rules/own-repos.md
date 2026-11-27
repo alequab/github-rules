@@ -70,15 +70,17 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 
 - Arabic section first (inside `<div dir="rtl">`), English section second.
 - Repo About text: both languages, Arabic first. GitHub's About box is always left-to-right and left-aligned; we can
-  fix the word order but not the side. Build it like this:
-  `RLI` + Arabic + `PDI` + space + `LRM` + `·` + no-break space + English
-  (RLI U+2067, PDI U+2069, LRM U+200E, no-break space U+00A0).
-  - RLI…PDI keep Latin words, brackets and full stops inside the Arabic in place. Without them, keep the Arabic part
-    free of Latin words and full stops.
-  - LRM and the no-break space keep `·` with the English, so the English starts the next line with `· ` instead of the
-    `·` hanging on the right of the Arabic.
-  - Keep the Arabic short enough for ONE line of the About box (about 35 letters): then it fills the line and reads
-    right to left; a second Arabic line would start on the left.
+  fix the word order but not the side. Build it as one right-to-left piece (changed 2026-11-27 after the phone app
+  showed the Arabic and English mixed on one line):
+  `RLI` + Arabic + ` · ` + English (first three words joined by no-break spaces) + `LRM` + `PDI`
+  (RLI U+2067, PDI U+2069, LRM U+200E, no-break space U+00A0). `arabic-readme-lab\code\arabic_text.py about`
+  builds it.
+  - The Arabic is read first and keeps its Latin words, brackets and full stops in place. Without any marks, keep
+    the Arabic part free of Latin words and full stops.
+  - The joined English words can't squeeze in beside the Arabic, so the Arabic gets its own line and the English
+    starts the next one (measured at 272–360 px). LRM keeps the English full stop at its end. In one-line lists the
+    Arabic sits to the right of the English.
+  - Keep the Arabic short enough for ONE line (about 35 letters); a second Arabic line would start on the left.
   - Tested and refused: a new line (API error), U+2028 (shows nothing), flag emoji (show as letters on Windows).
 
   Write the text to a UTF-8 file from a Python or Node script (PowerShell 5.1 mangles the marks), then send the file:
@@ -132,10 +134,14 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     must read well on a phone.
   - Mermaid is not drawn: the code shows. For a diagram that matters, add a picture of it too.
   - Task-list checkboxes sit on top of the Arabic words in RTL. No task lists in the Arabic section.
-  - Pictures in the private repo did not load (broken icon plus the alt text), so the alt text must always carry the
-    full text, as the rules already say. Whether pictures load for a public repo in the app: not verified yet.
-  - What reads right in the app: Arabic paragraphs, lists, `&rlm;`, `<kbd>`, kashida, the About text and the release
-    title (the app sets it right to left from its first letter: Arabic on the right, English on the left).
+  - No auto direction: Arabic outside `<div dir="rtl">` is shown left to right, and `&rlm;` does not help. So every
+    Arabic section goes in the RTL div (it already does by section 3). Test T33 of `alequab/arabic-readme-lab`.
+  - `<picture>` (dark/light pictures) did not load (broken icon plus the alt text), while a plain `<img>` badge did,
+    both in private repos. So the alt text must always carry the full text. T32 compares `<img>`, `<picture>` and the
+    `#gh-dark-mode-only` trick: owner to check on the phone.
+  - What reads right in the app: Arabic inside the RTL div, lists, `<kbd>`, kashida, and the release title (the app
+    sets it right to left from its first letter: Arabic on the right, English on the left).
+  - The app keeps an old copy of a page for a while: pull down to refresh before judging a change.
 
 ## 3b. Names: repo, branches, tags, topics, files
 

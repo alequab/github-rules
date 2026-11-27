@@ -115,6 +115,10 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     with a Latin word, number or full stop: wrap the line in RLI…PDI; in a bilingual title only the Arabic part.
     `arabic-readme-lab\code\arabic_text.py commit msg.txt --out c.txt`, then `git commit -F c.txt` (T37).
     CSV files show as left-to-right tables and notebook cells ignore `dir="rtl"`: Arabic notes go in `.md` (T39).
+  - Discussion titles, category names, poll questions and options, Gist descriptions: left-to-right fields, wrap the
+    Arabic part in RLI…PDI when it has a Latin word, number or bracket (T41, T42).
+  - Search matches letters exactly: a word with tatweel or vowel marks is not found by its plain spelling. Keep both
+    out of titles and searchable words (T40).
   - Justified paragraphs (both edges straight, like Word's Justify): `<div dir="rtl" align="justify">`. The browser
     widens spaces, no kashida. Phone app not verified (arabic-readme-lab T36).
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a

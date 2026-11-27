@@ -11,7 +11,7 @@ The README starts with these two lines, before the title, logo or anything else:
 والصلاة والسلام على نبينا محمد
 
 - Shown as **text, not a picture** (owner's choice, 2026-11-27: no images for this), the largest text in the
-  README, with no lines under them: each line a centered `<h3>`. GitHub draws lines under `#`, `##`, `<h1>` and `<h2>`,
+  README, with no lines under them: each line a centered `<h3 dir="rtl">` (the phone app gives no direction to centered lines without it). GitHub draws lines under `#`, `##`, `<h1>` and `<h2>`,
   and can't change fonts, so `<h3>` (20 px, no line) is the biggest clean size. No `<h1>` in the README.
 - Why not a picture: the GitHub phone app does not load `<picture>` or the `#gh-dark-mode-only` trick (arabic-readme-lab
   T32), so the old gold Aldhabi pictures (`alequab/Fahis`) show only their alt text there.
@@ -20,9 +20,9 @@ The README starts with these two lines, before the title, logo or anything else:
 ```html
 <div align="center">
 
-<h3>بسم الله الرحمن الرحيم</h3>
+<h3 dir="rtl">بسم الله الرحمن الرحيم</h3>
 
-<h3>والصلاة والسلام على نبينا محمد</h3>
+<h3 dir="rtl">والصلاة والسلام على نبينا محمد</h3>
 
 <h4 dir="rtl">اسم المشروع · Project Name</h4>
 
@@ -208,7 +208,8 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 - Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`),
   count the `markdown-alert` boxes (any `[!NOTE]`-style text left did not render), run
   `python code/check_arabic_md.py README.md`, and look at the live page on
-  github.com and in the phone app.
+  github.com with `arabic-readme-lab\code\page_audit.js` pasted in the browser console (`auditArabic("web")`, then
+  `auditArabic("phone")`, which copies the phone app), and once by eye in the phone app.
 
 ## 5. Icons
 

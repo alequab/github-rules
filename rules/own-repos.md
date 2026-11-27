@@ -10,33 +10,29 @@ The README starts with these two lines, before the title, logo or anything else:
 
 والصلاة والسلام على نبينا محمد
 
-- Shown as Arabic calligraphy, the largest thing in the README, with no lines under them.
-- GitHub can't change fonts and draws lines under big headings, so use a centered transparent image with dark and
-  light versions, the two lines in the alt text, and no `<h1>` in the README.
-- Approved look: Aldhabi font, gold colouring. Examples: `alequab/Fahis`, `docs/opening-dark.png` and
-  `docs/opening-light.png`.
-- Phone app (checked 2026-11-27, arabic-readme-lab T32): `<picture>` does not load there, and neither does the
-  `#gh-dark-mode-only` trick; only a plain `<img>` does, and its alt text shows instead. Gold reads on dark and light,
-  so ONE gold picture in a plain `<img>` would show everywhere. Not switched yet: the global CLAUDE.md asks for dark
-  and light versions, so this waits for the owner's OK.
+- Shown as **text, not a picture** (owner's choice, 2026-11-27: no images for this), the largest text in the
+  README, with no lines under them: each line a centered `<h3>`. GitHub draws lines under `#`, `##`, `<h1>` and `<h2>`,
+  and can't change fonts, so `<h3>` (20 px, no line) is the biggest clean size. No `<h1>` in the README.
+- Why not a picture: the GitHub phone app does not load `<picture>` or the `#gh-dark-mode-only` trick (arabic-readme-lab
+  T32), so the old gold Aldhabi pictures (`alequab/Fahis`) show only their alt text there.
 - Leave out the ﷺ character (it renders tiny on GitHub).
 
 ```html
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/opening-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/opening-light.png">
-  <img src="docs/opening-dark.png" alt="بسم الله الرحمن الرحيم، والصلاة والسلام على نبينا محمد" width="560">
-</picture>
+<h3>بسم الله الرحمن الرحيم</h3>
+
+<h3>والصلاة والسلام على نبينا محمد</h3>
+
+<h4 dir="rtl">اسم المشروع · Project Name</h4>
 
 </div>
 ```
 
 ## 2. Title, badges and nav links (under the opening)
 
-Centered, in this order: the project name (as `<h2>`, Arabic · English), the Arabic badges, the English badges,
-the Arabic line of links, the English line of links. Arabic always comes first.
+Centered, in this order: the project name (as `<h4 dir="rtl">`, Arabic · English, smaller than the opening),
+the Arabic badges, the English badges, the Arabic line of links, the English line of links. Arabic always comes first.
 
 - **Badges**: small and flat. Usual set: release, license, platform, main language/tool. Only badges that are true:
   no CI badge when CI doesn't run on GitHub.
@@ -57,7 +53,7 @@ the Arabic line of links, the English line of links. Arabic always comes first.
 ```html
 <div align="center">
 
-<h2>اسم المشروع · Project Name</h2>
+<h4 dir="rtl">اسم المشروع · Project Name</h4>
 
 <a href="LICENSE"><img alt="الترخيص: خاص" src="docs/readme/badge-ar-license.svg"></a> <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="الإصدار: 1.0.0" src="docs/readme/badge-ar-release.svg"></a>
 
@@ -198,27 +194,21 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 - One alert per point, kept short (1–3 lines). Not more than about one alert per section, or they lose their effect.
 - Alerts can't be nested and must not go inside other blocks (lists, tables, `<details>`).
 - **English section**: GitHub's own alerts (above).
-- **Phone app**: Arabic text inside a native alert shows left to right there; write it as
-  `> <p dir="rtl">...</p>` (arabic-readme-lab T35). Alert pictures in `<picture>` don't load in the app (see section 1).
-- **Arabic section**: Arabic alerts, as pictures, because GitHub always writes a native alert's title in English and
-  draws nothing inside `<div dir="rtl">`. `code\readme-images.mjs` draws them like GitHub's: Arabic title
-  (ملاحظة، نصيحة، مهم، تحذير، تنبيه), the same icon and colours, the bar on the RIGHT, dark and light versions.
-  The texts live in a JSON spec in the repo's tooling; the full text goes in the alt text. Remake after changing a text:
+- **Arabic section**: GitHub's own alerts too, no pictures (owner's choice, 2026-11-27). Close the RTL div before the
+  alert (alerts inside it are not drawn), and put the Arabic text in `<p dir="rtl">`, or the phone app shows it left
+  to right (arabic-readme-lab T35). GitHub writes the title in English ("Note"); start the text with the Arabic word
+  in bold so the Arabic reader has one:
 
-  ```powershell
-  node code/readme-images.mjs <spec.json> <repo>\docs\readme
+  ```markdown
+  > [!CAUTION]
+  > <p dir="rtl"><b>تنبيه:</b> لا تعتمد عليه في الأوقات الدقيقة.</p>
   ```
 
-  ```html
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/alert-NAME-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/readme/alert-NAME-light.svg">
-    <img src="docs/readme/alert-NAME-dark.svg" alt="تنبيه: النص كاملًا">
-  </picture>
-  ```
+  `code\readme-images.mjs` alert pictures (Arabic title, bar on the right) are no longer used for new READMEs.
 - Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`),
-  count the `markdown-alert` boxes (any `[!NOTE]`-style text left did not render) and look at the page with the
-  pictures (serve the repo folder on localhost; port 8765 is taken on this PC).
+  count the `markdown-alert` boxes (any `[!NOTE]`-style text left did not render), run
+  `python code/check_arabic_md.py README.md`, and look at the live page on
+  github.com and in the phone app.
 
 ## 5. Icons
 

@@ -10,7 +10,7 @@ These apply everywhere. Then add `own-repos.md` for my repos, or `contributing.m
 
 ## Arabic in issues, PRs and comments
 - Titles are shown left to right: an Arabic title with a Latin word, number or bracket in it gets scrambled
-  (`Windows: البرنامج لا يفتح على الإصدار 11` shows the 11 on the wrong side). Wrap the title in RLI…PDI
+  (a Latin word at the start lands at the far left, where an Arabic reader finishes). Wrap the title in RLI…PDI
   (U+2067 … U+2069), written from a script, not typed in PowerShell 5.1.
 - Bodies and comments get auto direction per line: start a line that opens with a Latin word with `&rlm;`.
 - Details and tests: `own-repos.md` sections 3a and 3b.

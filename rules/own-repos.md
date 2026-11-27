@@ -93,7 +93,7 @@ the Arabic badges, the English badges, the Arabic line of links, the English lin
 
 ## 3a. Arabic text in Markdown (README, docs, release notes)
 
-Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
+Checked on github.com in the test repo `alequab/al-arabiya-arabic-on-github` (2026-11-26).
 
 - **Direction**: in files, issues and comments GitHub gives every paragraph, heading and list item its own direction
   from its first letter. So Arabic lines sit on the right by themselves, and `<div dir="rtl">` does not change them.
@@ -159,7 +159,7 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
   - Mermaid is not drawn: the code shows. For a diagram that matters, add a picture of it too.
   - Task-list checkboxes sit on top of the Arabic words in RTL. No task lists in the Arabic section.
   - No auto direction: Arabic outside `<div dir="rtl">` is shown left to right, and `&rlm;` does not help. So every
-    Arabic section goes in the RTL div (it already does by section 3). Test T33 of `alequab/arabic-readme-lab`.
+    Arabic section goes in the RTL div (it already does by section 3). Test T33 of `alequab/al-arabiya-arabic-on-github`.
   - `<picture>` (dark/light pictures) did not load (broken icon plus the alt text), while a plain `<img>` badge did,
     both in private repos. So the alt text must always carry the full text. T32 compares `<img>`, `<picture>` and the
     `#gh-dark-mode-only` trick: owner to check on the phone.
@@ -228,7 +228,7 @@ them with a coloured bar, an icon and a title. Pick by meaning:
   `code\readme-images.mjs` alert pictures (Arabic title, bar on the right) are no longer used for new READMEs.
 - Check a README before pushing: render it with GitHub's API (`POST https://api.github.com/markdown`, mode `gfm`),
   count the `markdown-alert` boxes (any `[!NOTE]`-style text left did not render), run
-  `python code/check_arabic_md.py README.md`, and look at the live page on
+  `python code/check_arabic_md.py README.md` (from the Arabic guide repo), and look at the live page on
   github.com with `arabic-readme-lab\code\page_audit.js` pasted in the browser console (`auditArabic("web")`, then
   `auditArabic("phone")`, which copies the phone app), and once by eye in the phone app.
 

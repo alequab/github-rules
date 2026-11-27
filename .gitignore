@@ -22,3 +22,7 @@ credentials*
 
 # Local Claude settings
 .claude/settings.local.json
+
+# Local working notes (not published)
+CLAUDE.md
+docs/lessons.md

@@ -102,7 +102,8 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     notes need it (they get no auto direction).
   - Keep Arabic lists tight (no blank lines between items): a loose list turns left to right, bullets on the left
     (T34).
-  - Close the div around code blocks: one without a language (``` or ```text) turns right to left inside it.
+  - Close the div around every code block: one without a language turns right to left inside it, and in the phone
+    app (no dir="auto") every block inside it does.
     One with a language (```powershell) takes its direction from its first letter, div or not: start it with a
     Latin line (an English comment) when its first letter would be Arabic.
   - A line that starts with math (`$V = I \times R$ هي...`) goes left-to-right too. Start it with `&rlm;` and a

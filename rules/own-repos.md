@@ -112,11 +112,12 @@ Checked on github.com in the test repo `alequab/arabic-readme-lab` (2026-11-26).
     Latin (`$\text{نص}$`): put `&#x2066;` before it and `&#x2069;` after it instead. Attribute text like
     `align="left"` goes in code the same way, never plain.
   - Commit messages are plain left-to-right text (no Markdown, no auto direction, RLM does nothing). An Arabic line
-    with a Latin word, number or full stop: wrap the line in RLI…PDI; in a bilingual title only the Arabic part.
+    with a Latin word, number or full stop: wrap the line in RLI…PDI. A bilingual title is wrapped whole, like the
+    About text (RLI + Arabic + RLM + ` · ` + English + LRM + PDI), so the commit list shows the Arabic on the right.
     `arabic-readme-lab\code\arabic_text.py commit msg.txt --out c.txt`, then `git commit -F c.txt` (T37).
     CSV files show as left-to-right tables and notebook cells ignore `dir="rtl"`: Arabic notes go in `.md` (T39).
-  - Discussion titles, category names, poll questions and options, Gist descriptions: left-to-right fields, wrap the
-    Arabic part in RLI…PDI when it has a Latin word, number or bracket (T41, T42).
+  - Discussion titles, category names, poll questions and options, Gist descriptions: left-to-right fields, wrap
+    Arabic with a Latin word, number or bracket in RLI…PDI, a bilingual line whole (T41, T42).
   - Numbers in groups inside Arabic text (`050 123 4567`, `10:30 - 11:00`) reverse their groups: `&#x2066;` before,
     `&#x2069;` after (T44). `<small>` is removed; `<sub>`/`<sup>` shrink Arabic to 12px, footnote marks only.
   - Writing: Arabic punctuation (، ؛ ؟), Modern Standard Arabic, headings/nav/buttons as verbal nouns (التثبيت, not
@@ -239,8 +240,8 @@ them with a coloured bar, an icon and a title. Pick by meaning:
 ## 6. Releases
 
 - Every release's title and notes are in both languages, Arabic first, English second.
-- Title: `الإصدار 1.2.0، وصف قصير · Release 1.2.0, short description`. Wrap the Arabic part in RLI…PDI when it has
-  a Latin word in it.
+- Title: `الإصدار 1.2.0، وصف قصير · Release 1.2.0, short description`, wrapped whole like the About text (RLI +
+  Arabic + RLM + ` · ` + English + LRM + PDI), so the release list shows the Arabic on the right (T46).
 - Notes: the Arabic part inside `<div dir="rtl">` (release notes get no auto direction: without the div the Arabic
   list sits on the left with its full stops on the wrong side), then `---`, then the English part.
 
